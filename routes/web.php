@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EducationController;
 use App\Http\Controllers\PortfolioController;
@@ -16,6 +18,8 @@ Route::get('/about', [PortfolioController::class, 'about'])->name('about');
 Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
 Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])->name('projects.show');
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:contact')->name('contact.store');
 
 Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
@@ -31,6 +35,9 @@ Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(funct
     Route::resource('technologies', TechnologyController::class)->except(['show']);
     Route::resource('skills', SkillController::class)->except(['show']);
     Route::resource('educations', EducationController::class)->except(['show']);
+    Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+    Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
+    Route::delete('contacts/{contact}', [ContactAdminController::class, 'destroy'])->name('contacts.destroy');
 });
 
 Route::middleware('auth')->group(function () {
