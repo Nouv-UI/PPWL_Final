@@ -3,6 +3,7 @@
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EducationController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
@@ -10,10 +11,11 @@ use App\Http\Controllers\SkillController;
 use App\Http\Controllers\TechnologyController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => view('portfolio.home'))->name('home');
-Route::get('/about', fn () => view('portfolio.about'))->name('about');
-Route::get('/education', fn () => view('portfolio.education'))->name('education');
-Route::get('/projects', fn () => view('portfolio.projects'))->name('projects');
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
+Route::get('/about', [PortfolioController::class, 'about'])->name('about');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
+Route::get('/projects', [PortfolioController::class, 'projects'])->name('projects');
+Route::get('/projects/{project:slug}', [PortfolioController::class, 'show'])->name('projects.show');
 
 Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');

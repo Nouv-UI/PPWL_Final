@@ -14,12 +14,17 @@
                 <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Nama Project</label>
                 <input type="text" name="name" id="name" value="{{ old('name', $project->name) }}"
                        class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
-                @error('name')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
+                @error('name') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="short_description" class="block text-sm font-medium text-gray-700 mb-1">Ringkasan Singkat (maks 255 karakter)</label>
+                <input type="text" name="short_description" id="short_description" value="{{ old('short_description', $project->short_description) }}"
+                       class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                @error('short_description') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <label for="category_id" class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
                     <select name="category_id" id="category_id"
@@ -31,9 +36,7 @@
                             </option>
                         @endforeach
                     </select>
-                    @error('category_id')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
+                    @error('category_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
@@ -43,19 +46,73 @@
                         <option value="published" @selected(old('status', $project->status) === 'published')>Published</option>
                         <option value="draft" @selected(old('status', $project->status) === 'draft')>Draft</option>
                     </select>
-                    @error('status')
-                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                    @enderror
+                    @error('status') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="project_date" class="block text-sm font-medium text-gray-700 mb-1">Tanggal Project</label>
+                    <input type="date" name="project_date" id="project_date" value="{{ old('project_date', $project->project_date?->format('Y-m-d')) }}"
+                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                    @error('project_date') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="role" class="block text-sm font-medium text-gray-700 mb-1">Role / Peran</label>
+                    <input type="text" name="role" id="role" value="{{ old('role', $project->role) }}"
+                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                    @error('role') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div class="flex items-end pb-2">
+                    <label class="inline-flex items-center gap-2 text-sm text-gray-700">
+                        <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))
+                               class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                        Tampilkan di Featured Projects (Home)
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="repository_url" class="block text-sm font-medium text-gray-700 mb-1">Repository URL (GitHub)</label>
+                    <input type="url" name="repository_url" id="repository_url" value="{{ old('repository_url', $project->repository_url) }}"
+                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                    @error('repository_url') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label for="project_url" class="block text-sm font-medium text-gray-700 mb-1">Live Demo URL</label>
+                    <input type="url" name="project_url" id="project_url" value="{{ old('project_url', $project->project_url) }}"
+                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                    @error('project_url') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                 </div>
             </div>
 
             <div>
-                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
+                <span class="block text-sm font-medium text-gray-700 mb-2">Technologies</span>
+                @php
+                    $selectedTech = old('technologies', $project->technologies->pluck('id')->all());
+                @endphp
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    @foreach ($technologies as $technology)
+                        <label class="inline-flex items-center gap-2 text-sm text-gray-700">
+                            <input type="checkbox" name="technologies[]" value="{{ $technology->id }}"
+                                   @checked(in_array($technology->id, $selectedTech))
+                                   class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            {{ $technology->name }}
+                        </label>
+                    @endforeach
+                </div>
+                @error('technologies') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+            </div>
+
+            <div>
+                <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi Lengkap</label>
                 <textarea name="description" id="description" rows="5"
                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">{{ old('description', $project->description) }}</textarea>
-                @error('description')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
+                @error('description') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -66,9 +123,7 @@
                 @endif
                 <input type="file" name="thumbnail" id="thumbnail" accept="image/*"
                        class="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-gray-200">
-                @error('thumbnail')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
+                @error('thumbnail') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex items-center gap-3">
@@ -93,12 +148,8 @@
                 </label>
                 <input type="file" name="images[]" id="images" multiple accept="image/*"
                        class="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-gray-200">
-                @error('images')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
-                @error('images.*')
-                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
-                @enderror
+                @error('images') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
+                @error('images.*') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
             </div>
             <button type="submit" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
                 Upload ke Galeri
