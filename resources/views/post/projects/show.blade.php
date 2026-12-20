@@ -10,5 +10,19 @@
         <div class="mt-6 text-gray-700 leading-relaxed whitespace-pre-line">
             {{ $project->description }}
         </div>
+        <div class="mt-8 flex items-center gap-3">
+            <a href="{{ route('post.projects.edit', $project) }}"
+               class="px-4 py-2 bg-amber-500 text-white text-sm font-medium rounded-md hover:bg-amber-600">
+                Edit
+            </a>
+            <form action="{{ route('post.projects.destroy', $project) }}" method="POST"
+                  onsubmit="return confirm('Yakin ingin menghapus project ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-md hover:bg-red-700">
+                    Hapus
+                </button>
+            </form>
+        </div>
     </div>
 @endsection
