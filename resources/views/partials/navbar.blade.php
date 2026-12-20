@@ -22,6 +22,10 @@
                        class="{{ request()->routeIs('projects*') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
                         Projects
                     </a>
+                    <a href="{{ route('contact') }}"
+                       class="{{ request()->routeIs('contact*') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
+                        Contact
+                    </a>
                 </div>
             </div>
 

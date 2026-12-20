@@ -40,6 +40,10 @@
                            class="{{ request()->routeIs('post.educations.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Education
                         </a>
+                        <a href="{{ route('post.contacts.index') }}"
+                           class="{{ request()->routeIs('post.contacts.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Messages
+                        </a>
                         <a href="{{ route('post.profile') }}"
                            class="{{ request()->routeIs('post.profile') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Profile Saya

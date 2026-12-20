@@ -14,13 +14,15 @@
         </a>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <x-stat-card label="Total Projects" :value="$totalProjects" color="text-gray-900" />
         <x-stat-card label="Published" :value="$publishedProjects" color="text-green-600" />
         <x-stat-card label="Draft" :value="$draftProjects" color="text-amber-600" />
         <x-stat-card label="Categories" :value="$totalCategories" color="text-indigo-600" />
         <x-stat-card label="Technologies" :value="$totalTechnologies" color="text-purple-600" />
         <x-stat-card label="Skills" :value="$totalSkills" color="text-blue-600" />
+        <x-stat-card label="Total Pesan" :value="$totalMessages" color="text-slate-700" />
+        <x-stat-card label="Pesan Belum Dibaca" :value="$unreadMessages" color="text-red-600" />
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
