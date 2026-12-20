@@ -6,7 +6,13 @@
     <div class="bg-white border border-gray-200 rounded-lg p-8">
         <a href="{{ route('post.projects.index') }}" class="text-sm text-indigo-600 hover:text-indigo-800">&larr; Kembali ke daftar</a>
         <h1 class="mt-4 text-2xl font-bold text-gray-900">{{ $project->name }}</h1>
-        <p class="mt-1 text-xs text-gray-500">Dibuat pada {{ $project->created_at?->format('d M Y H:i') }}</p>
+        <p class="mt-1 text-xs text-gray-500">
+            {{ $project->category?->name ?? 'Tanpa kategori' }} &middot; {{ ucfirst($project->status) }} &middot; {{ $project->created_at?->format('d M Y H:i') }}
+        </p>
+        @if ($project->thumbnail)
+            <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->name }}"
+                 class="mt-6 max-h-80 rounded-lg border border-gray-200 object-cover">
+        @endif
         <div class="mt-6 text-gray-700 leading-relaxed whitespace-pre-line">
             {{ $project->description }}
         </div>

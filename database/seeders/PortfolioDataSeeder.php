@@ -6,9 +6,11 @@ use App\Models\Category;
 use App\Models\Education;
 use App\Models\Profile;
 use App\Models\Project;
+use App\Models\ProjectImage;
 use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class PortfolioDataSeeder extends Seeder
@@ -98,15 +100,89 @@ class PortfolioDataSeeder extends Seeder
             ['name' => 'Personal Finance Dashboard v2', 'category' => 'Website', 'status' => 'draft', 'description' => 'Draft aplikasi pencatatan keuangan pribadi berbasis React, TypeScript, dan Laravel API yang masih dalam tahap perancangan arsitektur database.'],
         ];
 
-        foreach ($projects as $item) {
-            Project::updateOrCreate(
+        foreach ($projects as $index => $item) {
+            $slug = Str::slug($item['name']);
+            $thumbPath = $this->generatePng(
+                "projects/thumbnails/{$slug}.png",
+                $item['name'],
+                $item['category'] . '  •  NouV Portfolio',
+                $index
+            );
+
+            $project = Project::updateOrCreate(
                 ['name' => $item['name']],
                 [
                     'category_id' => $categories[$item['category']] ?? null,
                     'description' => $item['description'],
                     'status' => $item['status'],
+                    'thumbnail' => $thumbPath,
                 ]
             );
+
+            if ($index < 6 && $project->images()->count() === 0) {
+                for ($g = 1; $g <= 2; $g++) {
+                    $galleryPath = $this->generatePng(
+                        "projects/gallery/{$slug}-{$g}.png",
+                        "{$item['name']} — Preview {$g}",
+                        "Gallery Screenshot {$g}  •  {$item['category']}",
+                        $index + $g * 3
+                    );
+                    ProjectImage::create([
+                        'project_id' => $project->id,
+                        'image' => $galleryPath,
+                        'caption' => "Preview tampilan {$g} untuk {$item['name']}",
+                        'sort_order' => $g,
+                    ]);
+                }
+            }
         }
+    }
+
+    private function generatePng(string $relativePath, string $title, string $subtitle, int $seed): string
+    {
+        if (Storage::disk('public')->exists($relativePath)) {
+            return $relativePath;
+        }
+
+        if (! function_exists('imagecreatetruecolor')) {
+            return $relativePath;
+        }
+
+        $palette = [
+            [30, 41, 59],
+            [49, 46, 129],
+            [17, 94, 89],
+            [55, 48, 163],
+            [63, 63, 70],
+            [30, 64, 175],
+        ];
+        [$r, $g, $b] = $palette[$seed % count($palette)];
+
+        $width = 1200;
+        $height = 800;
+        $img = imagecreatetruecolor($width, $height);
+        $bg = imagecolorallocate($img, $r, $g, $b);
+        $accent = imagecolorallocate($img, min(255, $r + 35), min(255, $g + 35), min(255, $b + 45));
+        $white = imagecolorallocate($img, 248, 250, 252);
+        $muted = imagecolorallocate($img, 203, 213, 225);
+
+        imagefilledrectangle($img, 0, 0, $width, $height, $bg);
+        imagefilledrectangle($img, 60, 60, $width - 60, $height - 60, $accent);
+        imagefilledrectangle($img, 60, 60, 74, $height - 60, $white);
+
+        $safeTitle = Str::limit($title, 44, '...');
+        $safeSub = Str::limit($subtitle, 56, '...');
+        imagestring($img, 5, 110, 340, $safeTitle, $white);
+        imagestring($img, 4, 110, 390, $safeSub, $muted);
+        imagestring($img, 3, 110, 680, 'github.com/Nouv-UI  |  1200x800 PNG', $muted);
+
+        ob_start();
+        imagepng($img);
+        $pngData = ob_get_clean();
+        imagedestroy($img);
+
+        Storage::disk('public')->put($relativePath, $pngData);
+
+        return $relativePath;
     }
 }
