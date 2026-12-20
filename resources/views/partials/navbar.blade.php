@@ -24,6 +24,19 @@
                     </a>
                 </div>
             </div>
+
+            <div class="flex items-center gap-4 text-sm">
+                @auth
+                    <span class="text-gray-600">{{ Auth::user()->name }}</span>
+                    <a href="{{ route('post.projects.index') }}" class="font-medium text-indigo-600 hover:text-indigo-800">Admin</a>
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
+                        @csrf
+                        <button type="submit" class="text-gray-600 hover:text-red-600">Logout</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="text-gray-600 hover:text-gray-900 font-medium">Login</a>
+                @endauth
+            </div>
         </div>
     </div>
 </nav>
