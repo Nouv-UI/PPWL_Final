@@ -17,6 +17,7 @@ class Project extends Model
         'name',
         'description',
         'status',
+        'thumbnail',
     ];
 
     public function category(): BelongsTo

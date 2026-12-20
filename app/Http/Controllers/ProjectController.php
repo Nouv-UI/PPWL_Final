@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Project;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
@@ -16,15 +18,24 @@ class ProjectController extends Controller
 
     public function create()
     {
-        return view('post.projects.create');
+        $categories = Category::orderBy('name')->get();
+
+        return view('post.projects.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => 'required|string|min:5|max:200',
+            'category_id' => 'required|exists:categories,id',
             'description' => 'required|string|min:10',
+            'status' => 'required|in:draft,published',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        if ($request->hasFile('thumbnail')) {
+            $validated['thumbnail'] = $request->file('thumbnail')->store('projects/thumbnails', 'public');
+        }
 
         Project::create($validated);
 
@@ -34,20 +45,34 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
+        $project->load('category');
+
         return view('post.projects.show', compact('project'));
     }
 
     public function edit(Project $project)
     {
-        return view('post.projects.edit', compact('project'));
+        $categories = Category::orderBy('name')->get();
+
+        return view('post.projects.edit', compact('project', 'categories'));
     }
 
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
             'name' => 'required|string|min:5|max:200',
+            'category_id' => 'required|exists:categories,id',
             'description' => 'required|string|min:10',
+            'status' => 'required|in:draft,published',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        if ($request->hasFile('thumbnail')) {
+            if ($project->thumbnail) {
+                Storage::disk('public')->delete($project->thumbnail);
+            }
+            $validated['thumbnail'] = $request->file('thumbnail')->store('projects/thumbnails', 'public');
+        }
 
         $project->update($validated);
 
@@ -65,7 +90,7 @@ class ProjectController extends Controller
 
     public function trash()
     {
-        $projects = Project::onlyTrashed()->latest('deleted_at')->get();
+        $projects = Project::onlyTrashed()->with('category')->latest('deleted_at')->get();
 
         return view('post.projects.trash', compact('projects'));
     }
@@ -82,6 +107,11 @@ class ProjectController extends Controller
     public function forceDelete(string $id)
     {
         $project = Project::onlyTrashed()->findOrFail($id);
+
+        if ($project->thumbnail) {
+            Storage::disk('public')->delete($project->thumbnail);
+        }
+
         $project->forceDelete();
 
         return redirect()->route('post.projects.trash')

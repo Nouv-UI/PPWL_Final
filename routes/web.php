@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,7 @@ Route::get('/education', fn () => view('portfolio.education'))->name('education'
 Route::get('/projects', fn () => view('portfolio.projects'))->name('projects');
 
 Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
     Route::view('/profile-saya', 'post.profile-saya')->name('profile');
     Route::get('projects/trash', [ProjectController::class, 'trash'])->name('projects.trash');
     Route::post('projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');

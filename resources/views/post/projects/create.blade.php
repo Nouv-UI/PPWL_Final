@@ -3,10 +3,10 @@
 @section('title', 'Tambah Project - NouV')
 
 @section('content')
-    <div class="max-w-2xl bg-white border border-gray-200 rounded-lg p-8">
+    <div class="max-w-3xl bg-white border border-gray-200 rounded-lg p-8">
         <h1 class="text-2xl font-bold text-gray-900 mb-6">Tambah Project Baru</h1>
 
-        <form action="{{ route('post.projects.store') }}" method="POST" class="space-y-5">
+        <form action="{{ route('post.projects.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
             @csrf
 
             <div>
@@ -18,11 +18,50 @@
                 @enderror
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="category_id" class="block text-sm font-medium text-gray-700 mb-1">Kategori</label>
+                    <select name="category_id" id="category_id"
+                            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        <option value="">-- Pilih Kategori --</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                    @error('category_id')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select name="status" id="status"
+                            class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                        <option value="published" @selected(old('status', 'published') === 'published')>Published</option>
+                        <option value="draft" @selected(old('status') === 'draft')>Draft</option>
+                    </select>
+                    @error('status')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <div>
                 <label for="description" class="block text-sm font-medium text-gray-700 mb-1">Deskripsi</label>
                 <textarea name="description" id="description" rows="5"
                           class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">{{ old('description') }}</textarea>
                 @error('description')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="thumbnail" class="block text-sm font-medium text-gray-700 mb-1">Thumbnail (JPG/PNG/WebP, maks 2 MB, min 400x300 px)</label>
+                <input type="file" name="thumbnail" id="thumbnail" accept="image/*"
+                       class="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-gray-200">
+                @error('thumbnail')
                     <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
                 @enderror
             </div>

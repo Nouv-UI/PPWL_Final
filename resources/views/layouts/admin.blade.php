@@ -14,8 +14,12 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 items-center gap-4">
                 <div class="flex items-center gap-6 overflow-x-auto">
-                    <a href="{{ route('home') }}" class="text-base font-semibold text-gray-900 shrink-0">NouV Admin</a>
+                    <a href="{{ route('post.dashboard.index') }}" class="text-base font-semibold text-gray-900 shrink-0">NouV Admin</a>
                     <div class="flex items-center gap-4 text-sm font-medium shrink-0">
+                        <a href="{{ route('post.dashboard.index') }}"
+                           class="{{ request()->routeIs('post.dashboard.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Dashboard
+                        </a>
                         <a href="{{ route('post.projects.index') }}"
                            class="{{ request()->routeIs('post.projects.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Projects
