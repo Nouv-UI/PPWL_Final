@@ -60,6 +60,31 @@ class ProjectController extends Controller
         $project->delete();
 
         return redirect()->route('post.projects.index')
-            ->with('success', 'Project berhasil dihapus.');
+            ->with('success', 'Project dipindahkan ke Trash.');
+    }
+
+    public function trash()
+    {
+        $projects = Project::onlyTrashed()->latest('deleted_at')->get();
+
+        return view('post.projects.trash', compact('projects'));
+    }
+
+    public function restore(string $id)
+    {
+        $project = Project::onlyTrashed()->findOrFail($id);
+        $project->restore();
+
+        return redirect()->route('post.projects.trash')
+            ->with('success', 'Project berhasil dipulihkan.');
+    }
+
+    public function forceDelete(string $id)
+    {
+        $project = Project::onlyTrashed()->findOrFail($id);
+        $project->forceDelete();
+
+        return redirect()->route('post.projects.trash')
+            ->with('success', 'Project dihapus permanen.');
     }
 }

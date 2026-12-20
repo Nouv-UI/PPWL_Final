@@ -5,10 +5,16 @@
 @section('content')
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Daftar Projects</h1>
-        <a href="{{ route('post.projects.create') }}"
-           class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800">
-            + Tambah Project
-        </a>
+        <div class="flex items-center gap-3">
+            <a href="{{ route('post.projects.trash') }}"
+               class="px-4 py-2 bg-white border border-gray-300 text-gray-700 text-sm font-medium rounded-md hover:bg-gray-50">
+                Trash
+            </a>
+            <a href="{{ route('post.projects.create') }}"
+               class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800">
+                + Tambah Project
+            </a>
+        </div>
     </div>
 
     <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
