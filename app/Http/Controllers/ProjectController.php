@@ -9,7 +9,7 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        $projects = Project::latest()->get();
+        $projects = Project::with('category')->latest()->paginate(10);
 
         return view('post.projects.index', compact('projects'));
     }
