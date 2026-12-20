@@ -2,16 +2,14 @@
 
 Aplikasi website **Personal Portfolio** berbasis **Laravel 12** yang mengintegrasikan seluruh materi dan latihan **Pertemuan 4 s.d. Pertemuan 14** dalam satu proyek utuh, minimalis, dan mudah dibedah.
 
-- **Nama**: Muhammad Naufal Fitriarto (`NouV`)
+- **Nama**: Muhammad Naufal Fitriarto
 - **NIM**: `25/567748/SV/27252`
 - **Program Studi**: D4 Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi UGM
-- **Email**: `muhammadnaufalfitriarto@mail.ugm.ac.id`
-- **GitHub**: https://github.com/Nouv-UI
-- **LinkedIn**: https://www.linkedin.com/in/naufalfitriarto/
+- **Kelas**: PL3B2
 
 ## Video UAS
 
-- Link video: `<isi-setelah-upload-video>`
+- Link video: https://drive.google.com/drive/folders/1JK1OgH-EXc2zBB4vodXMTFaC235LyVn9
 
 ---
 
