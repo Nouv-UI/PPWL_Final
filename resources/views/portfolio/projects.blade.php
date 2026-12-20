@@ -3,13 +3,18 @@
 @section('title', 'Projects - NouV Portfolio')
 
 @section('content')
-    <div class="mb-6">
-        <h1 class="text-2xl font-bold text-gray-900">Projects</h1>
-        <p class="mt-1 text-sm text-gray-600">Kumpulan proyek web, mobile, desain, dan eksplorasi lainnya.</p>
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Projects</h1>
+            <p class="mt-1 text-sm text-gray-600">Kumpulan proyek web, mobile, desain, dan eksplorasi lainnya.</p>
+        </div>
+        <span class="text-sm text-gray-600">
+            <strong>{{ $projects->total() }}</strong> hasil ditemukan
+        </span>
     </div>
 
     <form method="GET" action="{{ route('projects') }}" class="bg-white border border-gray-200 rounded-lg p-4 mb-6">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, deskripsi, atau peran..."
                    class="md:col-span-2 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
             <select name="category" class="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
@@ -20,16 +25,30 @@
                     </option>
                 @endforeach
             </select>
+            <select name="technology" class="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+                <option value="">Semua Teknologi</option>
+                @foreach ($technologies as $technology)
+                    <option value="{{ $technology->slug }}" @selected(request('technology') === $technology->slug)>
+                        {{ $technology->name }}
+                    </option>
+                @endforeach
+            </select>
             <select name="sort" class="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
                 <option value="terbaru" @selected(request('sort', 'terbaru') === 'terbaru')>Terbaru</option>
                 <option value="terlama" @selected(request('sort') === 'terlama')>Terlama</option>
                 <option value="az" @selected(request('sort') === 'az')>Judul A-Z</option>
+                <option value="tanggal" @selected(request('sort') === 'tanggal')>Tanggal Project</option>
             </select>
         </div>
         <div class="mt-3 flex items-center gap-3">
             <button type="submit" class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800">
                 Terapkan Filter
             </button>
+            @if (request()->hasAny(['search', 'category', 'technology', 'sort']))
+                <a href="{{ route('projects') }}" class="text-sm text-gray-600 hover:text-gray-900 underline">
+                    Reset
+                </a>
+            @endif
         </div>
     </form>
 

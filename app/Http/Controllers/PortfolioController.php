@@ -7,6 +7,7 @@ use App\Models\Education;
 use App\Models\Profile;
 use App\Models\Project;
 use App\Models\Skill;
+use App\Models\Technology;
 use Illuminate\Http\Request;
 
 class PortfolioController extends Controller
@@ -52,6 +53,10 @@ class PortfolioController extends Controller
             ->when($request->category, fn ($q, $c) => $q->whereHas(
                 'category',
                 fn ($w) => $w->where('slug', $c)
+            ))
+            ->when($request->technology, fn ($q, $t) => $q->whereHas(
+                'technologies',
+                fn ($w) => $w->where('slug', $t)
             ));
 
         switch ($request->query('sort')) {
@@ -61,14 +66,18 @@ class PortfolioController extends Controller
             case 'az':
                 $query->orderBy('name');
                 break;
+            case 'tanggal':
+                $query->orderByDesc('project_date')->latest();
+                break;
             default:
                 $query->latest();
         }
 
         $projects = $query->paginate(9)->withQueryString();
         $categories = Category::orderBy('name')->get();
+        $technologies = Technology::orderBy('name')->get();
 
-        return view('portfolio.projects', compact('projects', 'categories'));
+        return view('portfolio.projects', compact('projects', 'categories', 'technologies'));
     }
 
     public function show(Project $project)

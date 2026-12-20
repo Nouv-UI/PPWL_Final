@@ -17,6 +17,20 @@
         </div>
     </div>
 
+    <form method="GET" action="{{ route('post.projects.index') }}" class="bg-white border border-gray-200 rounded-lg p-4 mb-5 flex flex-col sm:flex-row gap-3">
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama atau deskripsi project..."
+               class="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+        <select name="status" class="rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none">
+            <option value="">Semua Status</option>
+            <option value="published" @selected(request('status') === 'published')>Published</option>
+            <option value="draft" @selected(request('status') === 'draft')>Draft</option>
+        </select>
+        <button type="submit" class="px-4 py-2 bg-gray-900 text-white text-sm font-medium rounded-md hover:bg-gray-800">Filter</button>
+        @if (request()->hasAny(['search', 'status']))
+            <a href="{{ route('post.projects.index') }}" class="px-3 py-2 text-sm text-gray-600 hover:text-gray-900">Reset</a>
+        @endif
+    </form>
+
     <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
         <table class="min-w-full divide-y divide-gray-200 text-sm">
             <thead class="bg-gray-50">

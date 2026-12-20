@@ -11,9 +11,14 @@ use Illuminate\Support\Str;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $projects = Project::with(['category', 'technologies'])->latest()->paginate(10);
+        $projects = Project::with(['category', 'technologies'])
+            ->when($request->search, fn ($q, $s) => $q->search($s))
+            ->when($request->status, fn ($q, $st) => $q->where('status', $st))
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('post.projects.index', compact('projects'));
     }
