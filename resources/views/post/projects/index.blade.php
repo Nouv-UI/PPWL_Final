@@ -27,8 +27,14 @@
                         <td class="px-4 py-3 text-gray-500">{{ $loop->iteration }}</td>
                         <td class="px-4 py-3 font-medium text-gray-900">{{ $project->name }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $project->created_at?->format('d M Y') }}</td>
-                        <td class="px-4 py-3 text-right">
+                        <td class="px-4 py-3 text-right space-x-3">
                             <a href="{{ route('post.projects.show', $project) }}" class="text-indigo-600 hover:text-indigo-800">Detail</a>
+                            <a href="{{ route('post.projects.edit', $project) }}" class="text-amber-600 hover:text-amber-800">Edit</a>
+                            <form action="{{ route('post.projects.destroy', $project) }}" method="POST" class="inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-600 hover:text-red-800">Hapus</button>
+                            </form>
                         </td>
                     </tr>
                 @empty

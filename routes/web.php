@@ -9,5 +9,5 @@ Route::get('/education', fn () => view('portfolio.education'))->name('education'
 Route::get('/projects', fn () => view('portfolio.projects'))->name('projects');
 
 Route::prefix('post')->name('post.')->group(function () {
-    Route::resource('projects', ProjectController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('projects', ProjectController::class);
 });
