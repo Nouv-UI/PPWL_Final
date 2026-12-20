@@ -6,10 +6,22 @@
                     NouV
                 </a>
                 <div class="flex items-center gap-5 text-sm font-medium">
-                    <a href="{{ route('home') }}" class="text-gray-600 hover:text-gray-900">Home</a>
-                    <a href="{{ route('about') }}" class="text-gray-600 hover:text-gray-900">About</a>
-                    <a href="{{ route('education') }}" class="text-gray-600 hover:text-gray-900">Education</a>
-                    <a href="{{ route('projects') }}" class="text-gray-600 hover:text-gray-900">Projects</a>
+                    <a href="{{ route('home') }}"
+                       class="{{ request()->routeIs('home') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
+                        Home
+                    </a>
+                    <a href="{{ route('about') }}"
+                       class="{{ request()->routeIs('about') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
+                        About
+                    </a>
+                    <a href="{{ route('education') }}"
+                       class="{{ request()->routeIs('education') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
+                        Education
+                    </a>
+                    <a href="{{ route('projects') }}"
+                       class="{{ request()->routeIs('projects*') ? 'text-indigo-600 border-b-2 border-indigo-600 py-5' : 'text-gray-600 hover:text-gray-900' }}">
+                        Projects
+                    </a>
                 </div>
             </div>
         </div>
