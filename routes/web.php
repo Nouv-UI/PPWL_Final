@@ -23,6 +23,7 @@ Route::post('/contact', [ContactController::class, 'store'])->middleware('thrott
 
 Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+    Route::post('/dashboard/cache-clear', [DashboardController::class, 'clearCache'])->name('dashboard.cache-clear');
     Route::view('/profile-saya', 'post.profile-saya')->name('profile');
     Route::get('projects/trash', [ProjectController::class, 'trash'])->name('projects.trash');
     Route::post('projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');

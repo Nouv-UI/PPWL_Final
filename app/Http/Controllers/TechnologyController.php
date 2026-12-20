@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class TechnologyController extends Controller
@@ -28,6 +29,8 @@ class TechnologyController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
         Technology::create($validated);
+        Cache::forget('portfolio.technologies');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.technologies.index')
             ->with('success', 'Technology berhasil ditambahkan.');
@@ -46,6 +49,8 @@ class TechnologyController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
         $technology->update($validated);
+        Cache::forget('portfolio.technologies');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.technologies.index')
             ->with('success', 'Technology berhasil diperbarui.');
@@ -54,6 +59,8 @@ class TechnologyController extends Controller
     public function destroy(Technology $technology)
     {
         $technology->delete();
+        Cache::forget('portfolio.technologies');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.technologies.index')
             ->with('success', 'Technology berhasil dihapus.');

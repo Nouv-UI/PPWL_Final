@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class CategoryController extends Controller
@@ -28,6 +29,8 @@ class CategoryController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
         Category::create($validated);
+        Cache::forget('portfolio.categories');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.categories.index')
             ->with('success', 'Kategori berhasil ditambahkan.');
@@ -46,6 +49,8 @@ class CategoryController extends Controller
 
         $validated['slug'] = Str::slug($validated['name']);
         $category->update($validated);
+        Cache::forget('portfolio.categories');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.categories.index')
             ->with('success', 'Kategori berhasil diperbarui.');
@@ -58,6 +63,8 @@ class CategoryController extends Controller
         }
 
         $category->delete();
+        Cache::forget('portfolio.categories');
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('post.categories.index')
             ->with('success', 'Kategori berhasil dihapus.');

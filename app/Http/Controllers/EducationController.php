@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Education;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 
 class EducationController extends Controller
 {
@@ -31,6 +32,7 @@ class EducationController extends Controller
 
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
         Education::create($validated);
+        Cache::forget('portfolio.educations');
 
         return redirect()->route('post.educations.index')
             ->with('success', 'Riwayat pendidikan berhasil ditambahkan.');
@@ -53,6 +55,7 @@ class EducationController extends Controller
 
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
         $education->update($validated);
+        Cache::forget('portfolio.educations');
 
         return redirect()->route('post.educations.index')
             ->with('success', 'Riwayat pendidikan berhasil diperbarui.');
@@ -61,6 +64,7 @@ class EducationController extends Controller
     public function destroy(Education $education)
     {
         $education->delete();
+        Cache::forget('portfolio.educations');
 
         return redirect()->route('post.educations.index')
             ->with('success', 'Riwayat pendidikan berhasil dihapus.');
