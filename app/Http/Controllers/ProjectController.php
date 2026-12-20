@@ -53,6 +53,7 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         $categories = Category::orderBy('name')->get();
+        $project->load('images');
 
         return view('post.projects.edit', compact('project', 'categories'));
     }
@@ -106,10 +107,14 @@ class ProjectController extends Controller
 
     public function forceDelete(string $id)
     {
-        $project = Project::onlyTrashed()->findOrFail($id);
+        $project = Project::onlyTrashed()->with('images')->findOrFail($id);
 
         if ($project->thumbnail) {
             Storage::disk('public')->delete($project->thumbnail);
+        }
+
+        foreach ($project->images as $image) {
+            Storage::disk('public')->delete($image->image);
         }
 
         $project->forceDelete();

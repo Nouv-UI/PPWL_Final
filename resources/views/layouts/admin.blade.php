@@ -24,6 +24,22 @@
                            class="{{ request()->routeIs('post.projects.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Projects
                         </a>
+                        <a href="{{ route('post.categories.index') }}"
+                           class="{{ request()->routeIs('post.categories.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Categories
+                        </a>
+                        <a href="{{ route('post.technologies.index') }}"
+                           class="{{ request()->routeIs('post.technologies.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Tech
+                        </a>
+                        <a href="{{ route('post.skills.index') }}"
+                           class="{{ request()->routeIs('post.skills.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Skills
+                        </a>
+                        <a href="{{ route('post.educations.index') }}"
+                           class="{{ request()->routeIs('post.educations.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Education
+                        </a>
                         <a href="{{ route('post.profile') }}"
                            class="{{ request()->routeIs('post.profile') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Profile Saya

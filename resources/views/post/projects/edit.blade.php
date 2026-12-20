@@ -79,4 +79,58 @@
             </div>
         </form>
     </div>
+
+    <div class="max-w-3xl mt-8 bg-white border border-gray-200 rounded-lg p-8">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="text-lg font-semibold text-gray-900">Galeri Project ({{ $project->images->count() }}/10)</h2>
+        </div>
+
+        <form action="{{ route('post.projects.gallery.store', $project) }}" method="POST" enctype="multipart/form-data" class="mb-6 space-y-3">
+            @csrf
+            <div>
+                <label for="images" class="block text-sm font-medium text-gray-700 mb-1">
+                    Upload Gambar Galeri (bisa pilih banyak, maks 4 MB/file, min lebar 800 px)
+                </label>
+                <input type="file" name="images[]" id="images" multiple accept="image/*"
+                       class="block w-full text-sm text-gray-600 file:mr-4 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:text-sm file:font-medium hover:file:bg-gray-200">
+                @error('images')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+                @error('images.*')
+                    <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+            <button type="submit" class="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-md hover:bg-indigo-700">
+                Upload ke Galeri
+            </button>
+        </form>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            @forelse ($project->images as $image)
+                <div class="border border-gray-200 rounded-md overflow-hidden">
+                    <img src="{{ asset('storage/' . $image->image) }}" alt="{{ $image->caption ?: $project->name }}"
+                         class="h-40 w-full object-cover">
+                    <div class="p-3 space-y-2">
+                        <form action="{{ route('post.projects.gallery.update', [$project, $image]) }}" method="POST" class="flex gap-2">
+                            @csrf
+                            @method('PUT')
+                            <input type="text" name="caption" value="{{ $image->caption }}" placeholder="Caption gambar..."
+                                   class="flex-1 rounded-md border border-gray-300 px-2 py-1 text-xs">
+                            <button type="submit" class="px-2.5 py-1 bg-gray-900 text-white text-xs rounded-md hover:bg-gray-800">
+                                Simpan
+                            </button>
+                        </form>
+                        <form action="{{ route('post.projects.gallery.destroy', [$project, $image]) }}" method="POST"
+                              onsubmit="return confirm('Hapus gambar ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="text-xs text-red-600 hover:text-red-800">Hapus Gambar</button>
+                        </form>
+                    </div>
+                </div>
+            @empty
+                <p class="text-sm text-gray-500">Belum ada gambar galeri.</p>
+            @endforelse
+        </div>
+    </div>
 @endsection

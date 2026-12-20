@@ -1,8 +1,13 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EducationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProjectGalleryController;
+use App\Http\Controllers\SkillController;
+use App\Http\Controllers\TechnologyController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('portfolio.home'))->name('home');
@@ -17,6 +22,13 @@ Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(funct
     Route::post('projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');
     Route::delete('projects/{id}/force-delete', [ProjectController::class, 'forceDelete'])->name('projects.force-delete');
     Route::resource('projects', ProjectController::class);
+    Route::post('projects/{project}/gallery', [ProjectGalleryController::class, 'store'])->name('projects.gallery.store');
+    Route::put('projects/{project}/gallery/{image}', [ProjectGalleryController::class, 'update'])->name('projects.gallery.update');
+    Route::delete('projects/{project}/gallery/{image}', [ProjectGalleryController::class, 'destroy'])->name('projects.gallery.destroy');
+    Route::resource('categories', CategoryController::class)->except(['show']);
+    Route::resource('technologies', TechnologyController::class)->except(['show']);
+    Route::resource('skills', SkillController::class)->except(['show']);
+    Route::resource('educations', EducationController::class)->except(['show']);
 });
 
 Route::middleware('auth')->group(function () {
