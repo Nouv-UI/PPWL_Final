@@ -30,7 +30,8 @@
                         <td class="px-4 py-3 text-right space-x-3">
                             <a href="{{ route('post.projects.show', $project) }}" class="text-indigo-600 hover:text-indigo-800">Detail</a>
                             <a href="{{ route('post.projects.edit', $project) }}" class="text-amber-600 hover:text-amber-800">Edit</a>
-                            <form action="{{ route('post.projects.destroy', $project) }}" method="POST" class="inline">
+                            <form action="{{ route('post.projects.destroy', $project) }}" method="POST" class="inline"
+                                  onsubmit="return confirm('Yakin ingin menghapus project ini?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="text-red-600 hover:text-red-800">Hapus</button>
