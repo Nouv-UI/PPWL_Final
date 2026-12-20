@@ -9,7 +9,8 @@ Route::get('/about', fn () => view('portfolio.about'))->name('about');
 Route::get('/education', fn () => view('portfolio.education'))->name('education');
 Route::get('/projects', fn () => view('portfolio.projects'))->name('projects');
 
-Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
+Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
+    Route::view('/profile-saya', 'post.profile-saya')->name('profile');
     Route::get('projects/trash', [ProjectController::class, 'trash'])->name('projects.trash');
     Route::post('projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');
     Route::delete('projects/{id}/force-delete', [ProjectController::class, 'forceDelete'])->name('projects.force-delete');

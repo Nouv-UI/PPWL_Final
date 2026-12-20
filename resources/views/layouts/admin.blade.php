@@ -20,6 +20,10 @@
                            class="{{ request()->routeIs('post.projects.*') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
                             Projects
                         </a>
+                        <a href="{{ route('post.profile') }}"
+                           class="{{ request()->routeIs('post.profile') ? 'text-indigo-600' : 'text-gray-600 hover:text-gray-900' }}">
+                            Profile Saya
+                        </a>
                         <a href="{{ route('home') }}" class="text-gray-600 hover:text-gray-900">Lihat Situs</a>
                     </div>
                 </div>
